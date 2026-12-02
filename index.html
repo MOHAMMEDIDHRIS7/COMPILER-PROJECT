@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligent Source Code Debugger</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div><span class="eyebrow">SMART DEVELOPMENT ASSISTANT</span><h1>Intelligent Source Code Debugger</h1>
+<p>Detect errors · Understand problems · Correct and validate code</p></div></header>
+<main>
+  <section class="panel">
+    <div class="toolbar">
+      <label for="language">Programming language</label>
+      <select id="language"><option value="python">Python</option><option value="java">Java</option><option value="c">C</option></select>
+      <button class="secondary" id="sampleBtn">Load sample</button>
+      <button class="secondary" id="clearBtn">Clear</button>
+    </div>
+    <label for="code">Source code</label>
+    <textarea id="code" spellcheck="false" placeholder="Paste your source code here..."></textarea>
+    <div class="actions">
+      <button id="detectBtn">1. Detect errors</button>
+      <button id="correctBtn" disabled>2. Suggest correction</button>
+      <button id="validateBtn" disabled>3. Validate code</button>
+    </div>
+    <p class="hint">Supported: Python, Java and C. Java programs must use the class name <code>Main</code> and include a <code>main</code> method.</p>
+  </section>
+
+  <section class="results">
+    <article class="panel"><h2>Module 1 · Error detection</h2><div id="detection" class="output muted">No analysis performed yet.</div></article>
+    <article class="panel"><h2>Module 2 · Correction</h2><div id="correction" class="output muted">Correction suggestions will appear here.</div>
+      <button id="applyBtn" class="secondary" disabled>Use corrected code</button></article>
+    <article class="panel"><h2>Module 3 · Validation</h2><div id="validation" class="output muted">Validation results will appear here.</div></article>
+  </section>
+  <section class="panel"><h2>How the three modules work</h2><div class="steps">
+    <div><b>01</b><strong>Detect</strong><span>Parser and static checks identify likely syntax issues.</span></div>
+    <div><b>02</b><strong>Correct</strong><span>Rule-based engine suggests safe, common fixes.</span></div>
+    <div><b>03</b><strong>Validate</strong><span>Public demo reports validation as disabled; run locally to execute code.</span></div>
+  </div></section>
+  <footer>Public demonstration build · Program execution is disabled on this hosted version.</footer>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
